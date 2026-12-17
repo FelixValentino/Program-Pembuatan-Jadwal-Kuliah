@@ -134,9 +134,9 @@ function App() {
   }
   const period=periods.find(p=>String(p.id)===String(periodId))
   const role=profile?.role
-  const myStage=period && ROLE_STAGE[role]===period.tahap
-  const editLecturers=myStage && ['mku','kaprodi'].includes(role)
-  const editSchedule=myStage && role==='bpap' && period.tahap==='bpap2'
+  const myStage = period && (ROLE_STAGE[role] === period.tahap || (role === 'bpap' && period.tahap === 'bpap2'))
+  const editLecturers = myStage && ['mku','kaprodi'].includes(role)
+  const editSchedule = myStage && role === 'bpap' && period.tahap === 'bpap2'
   const allowedType=role==='mku'?'MKU':'Prodi'
   const visibleRows=useMemo(()=>rows, [rows])
   function flash(type,text){setNotice({type,text});window.scrollTo({top:0,behavior:'smooth'})}
